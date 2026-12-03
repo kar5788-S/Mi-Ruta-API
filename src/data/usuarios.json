@@ -1,0 +1,6 @@
+[
+  {"id": 1, "nombre": "Karol Salvador", "correo": "karol@miruta.com", "rol": "administrador", "activo": true},
+  {"id": 2, "nombre": "Lesly Lora", "correo": "lesly@miruta.com", "rol": "administrador", "activo": true},
+  {"id": 3, "nombre": "Pasajero Frecuente", "correo": "pasajero@gmail.com", "rol": "usuario", "activo": true},
+  {"id": 4, "nombre": "Juan Pérez", "correo": "juan.chofer@miruta.com", "rol": "chofer", "activo": true}
+]

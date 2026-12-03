@@ -1,0 +1,5 @@
+[
+  { "id": 1, "usuarioId": 3, "rutaId": 1, "tipo": "Retraso", "descripcion": "La unidad lleva 20 minutos sin pasar.", "estado": "Pendiente" },
+  { "id": 2, "usuarioId": 3, "rutaId": 2, "tipo": "Queja", "descripcion": "El chofer no respetó la parada.", "estado": "Resuelto" },
+  { "id": 3, "usuarioId": 3, "rutaId": 2, "tipo": "Incidente", "descripcion": "Calle cerrada por obras; se desvió la ruta.", "estado": "Pendiente" }
+]

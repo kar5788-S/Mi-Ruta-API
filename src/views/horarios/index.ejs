@@ -1,0 +1,87 @@
+<%- include("../partials/header.ejs") %>
+
+<main class="container py-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+        <div>
+            <h1 class="mb-1">Horarios</h1>
+            <p class="text-body-secondary mb-0">Horas de salida de cada ruta y los días en que aplican.</p>
+        </div>
+        <a href="/horarios/nuevo" class="btn btn-naranja">Agregar horario</a>
+    </div>
+
+    <%- include("../partials/avisos.ejs") %>
+
+    <form action="/horarios" method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-md-4">
+            <label for="filtroRuta" class="form-label small">Ruta</label>
+            <%- include("../partials/select-ruta.ejs", { idCampo: "filtroRuta", valor: filtros.rutaId || "", paraFiltro: true }) %>
+        </div>
+        <div class="col-md-3">
+            <label for="dia" class="form-label small">Día</label>
+            <select id="dia" name="dia" class="form-select">
+                <option value="">Todos</option>
+                <% dias.forEach((dia) => { %>
+                    <option value="<%= dia %>" <%= filtros.dia === dia ? "selected" : "" %>><%= dia %></option>
+                <% }); %>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label for="estado" class="form-label small">Estado</label>
+            <select id="estado" name="estado" class="form-select">
+                <option value="">Todos</option>
+                <option value="activos" <%= filtros.estado === "activos" ? "selected" : "" %>>Activos</option>
+                <option value="inactivos" <%= filtros.estado === "inactivos" ? "selected" : "" %>>Inactivos</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-outline-primary">Filtrar</button>
+            <a href="/horarios" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+    </form>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Ruta</th>
+                        <th>Hora de salida</th>
+                        <th>Día</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% horarios.forEach((horario) => { %>
+                        <tr>
+                            <td><%= horario.id %></td>
+                            <td><a href="/rutas/<%= horario.rutaId %>"><%= horario.ruta ? horario.ruta.nombre : `Ruta #${horario.rutaId}` %></a></td>
+                            <td class="fw-semibold"><%= horario.horaSalida %></td>
+                            <td><%= horario.dia %></td>
+                            <td><%- include("../partials/estado.ejs", { valor: horario.activa, textoActivo: "Activo", textoInactivo: "Inactivo" }) %></td>
+                            <td class="text-end acciones text-nowrap">
+                                <a href="/horarios/<%= horario.id %>/editar" class="btn btn-sm btn-naranja">Editar</a>
+                                <% if (horario.activa) { %>
+                                    <form action="/horarios/<%= horario.id %>/desactivar" method="post">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">Desactivar</button>
+                                    </form>
+                                <% } %>
+                                <form action="/horarios/<%= horario.id %>/eliminar" method="post" onsubmit="return confirm('¿Eliminar el horario #<%= horario.id %>?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                    <% if (horarios.length === 0) { %>
+                        <tr>
+                            <td colspan="6" class="text-center text-body-secondary py-5">No se encontraron horarios.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<%- include("../partials/footer.ejs") %>

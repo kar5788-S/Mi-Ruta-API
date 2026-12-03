@@ -1,0 +1,60 @@
+<%- include("../partials/header.ejs") %>
+
+<main class="container py-4" style="max-width: 760px;">
+    <a href="/reportes" class="btn btn-link px-0 mb-2">← Volver a reportes</a>
+    <h1 class="mb-1"><%= titulo %></h1>
+    <p class="text-body-secondary"><%= modo === "editar" ? `Modifica los datos del reporte #${edicionId}.` : "Avisa de un retraso, una queja, un incidente o deja una sugerencia." %></p>
+
+    <%- include("../partials/avisos.ejs") %>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form action="<%= accion %>" method="post">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="usuarioId" class="form-label">Usuario que reporta</label>
+                        <select id="usuarioId" name="usuarioId" class="form-select" required>
+                            <option value="">Selecciona un usuario</option>
+                            <% usuarios.forEach((usuario) => { %>
+                                <option value="<%= usuario.id %>" <%= String(valores.usuarioId) === String(usuario.id) ? "selected" : "" %>><%= usuario.nombre %> (<%= usuario.correo %>)</option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="rutaId" class="form-label">Ruta</label>
+                        <%- include("../partials/select-ruta.ejs", { idCampo: "rutaId", valor: valores.rutaId || "", paraFiltro: false }) %>
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="tipo" class="form-label">Tipo de reporte</label>
+                        <select id="tipo" name="tipo" class="form-select" required>
+                            <option value="">Selecciona el tipo</option>
+                            <% tipos.forEach((tipo) => { %>
+                                <option value="<%= tipo %>" <%= valores.tipo === tipo ? "selected" : "" %>><%= tipo %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="estado" class="form-label">Estado</label>
+                        <select id="estado" name="estado" class="form-select">
+                            <% estados.forEach((estado) => { %>
+                                <option value="<%= estado %>" <%= (valores.estado || "Pendiente") === estado ? "selected" : "" %>><%= estado %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="descripcion" class="form-label">Descripción</label>
+                    <textarea id="descripcion" name="descripcion" rows="4" maxlength="500" class="form-control" required placeholder="Describe qué pasó, dónde y a qué hora."><%= valores.descripcion || '' %></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-naranja"><%= modo === "editar" ? "Guardar cambios" : "Enviar reporte" %></button>
+                    <a href="/reportes" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include("../partials/footer.ejs") %>

@@ -1,0 +1,48 @@
+<%- include("../partials/header.ejs") %>
+
+<main class="container py-4" style="max-width: 760px;">
+    <a href="/horarios" class="btn btn-link px-0 mb-2">← Volver a horarios</a>
+    <h1 class="mb-1"><%= titulo %></h1>
+    <p class="text-body-secondary"><%= modo === "editar" ? `Modifica los datos del horario #${edicionId}.` : "Registra una hora de salida para una ruta." %></p>
+
+    <%- include("../partials/avisos.ejs") %>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form action="<%= accion %>" method="post">
+                <div class="mb-3">
+                    <label for="rutaId" class="form-label">Ruta</label>
+                    <%- include("../partials/select-ruta.ejs", { idCampo: "rutaId", valor: valores.rutaId || "", paraFiltro: false }) %>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-5">
+                        <label for="horaSalida" class="form-label">Hora de salida</label>
+                        <input id="horaSalida" name="horaSalida" type="time" class="form-control" required value="<%= valores.horaSalida || '' %>">
+                    </div>
+                    <div class="col-md-7">
+                        <label for="dia" class="form-label">Día(s)</label>
+                        <select id="dia" name="dia" class="form-select" required>
+                            <option value="">Selecciona los días</option>
+                            <% dias.forEach((dia) => { %>
+                                <option value="<%= dia %>" <%= valores.dia === dia ? "selected" : "" %>><%= dia %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="activa" class="form-label">Estado</label>
+                    <select id="activa" name="activa" class="form-select">
+                        <option value="true" <%= valores.activa === "false" ? "" : "selected" %>>Activo</option>
+                        <option value="false" <%= valores.activa === "false" ? "selected" : "" %>>Inactivo</option>
+                    </select>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-naranja"><%= modo === "editar" ? "Guardar cambios" : "Guardar horario" %></button>
+                    <a href="/horarios" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include("../partials/footer.ejs") %>

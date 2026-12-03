@@ -1,0 +1,84 @@
+<%- include("partials/header.ejs") %>
+
+<main class="container py-4">
+    <div class="mb-4">
+        <h1>Panel de administración</h1>
+        <p class="text-body-secondary mb-0">Resumen general de la información guardada en MongoDB.</p>
+    </div>
+
+    <%- include("partials/avisos.ejs") %>
+
+    <div class="row g-3 mb-4">
+        <% const tarjetas = [
+            { clave: "rutas", nombre: "Rutas", detalle: `${rutasActivas} activas` },
+            { clave: "paradas", nombre: "Paradas", detalle: "Puntos de ascenso" },
+            { clave: "unidades", nombre: "Unidades", detalle: `${unidadesActivas} en servicio` },
+            { clave: "horarios", nombre: "Horarios", detalle: "Salidas registradas" },
+            { clave: "usuarios", nombre: "Usuarios", detalle: "Cuentas del sistema" },
+            { clave: "reportes", nombre: "Reportes", detalle: `${totalPendientes} pendientes` },
+        ]; %>
+        <% tarjetas.forEach((tarjeta) => { %>
+            <div class="col-sm-6 col-lg-4">
+                <a href="/<%= tarjeta.clave %>" class="text-decoration-none text-reset">
+                    <div class="card shadow-sm tarjeta-resumen h-100">
+                        <div class="card-body">
+                            <h2 class="h6 text-body-secondary mb-1"><%= tarjeta.nombre %></h2>
+                            <p class="numero mb-0"><%= totales[tarjeta.clave] %></p>
+                            <small class="text-body-secondary"><%= tarjeta.detalle %></small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        <% }); %>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">Reportes pendientes</h2>
+                    <a href="/reportes?estado=Pendiente" class="btn btn-sm btn-outline-secondary">Ver todos</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <% pendientes.forEach((reporte) => { %>
+                        <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                            <div>
+                                <span class="badge text-bg-warning"><%= reporte.tipo %></span>
+                                <strong class="ms-1"><%= reporte.ruta ? reporte.ruta.nombre : `Ruta #${reporte.rutaId}` %></strong>
+                                <p class="mb-0 small text-body-secondary"><%= reporte.descripcion %></p>
+                            </div>
+                            <form action="/reportes/<%= reporte.id %>/resolver" method="post">
+                                <input type="hidden" name="volver" value="/panel">
+                                <button type="submit" class="btn btn-sm btn-success">Resolver</button>
+                            </form>
+                        </li>
+                    <% }); %>
+                    <% if (pendientes.length === 0) { %>
+                        <li class="list-group-item text-body-secondary">No hay reportes pendientes.</li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body">
+                    <h2 class="h6 text-body-secondary">Capacidad en servicio</h2>
+                    <p class="numero marca-acento mb-0 fs-2 fw-bold"><%= capacidadTotal %> pasajeros</p>
+                    <small class="text-body-secondary">Suma de la capacidad de las unidades activas.</small>
+                </div>
+            </div>
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6 text-body-secondary">Accesos rápidos</h2>
+                    <div class="d-grid gap-2">
+                        <a href="/rutas/nuevo" class="btn btn-naranja">Agregar ruta</a>
+                        <a href="/unidades/nuevo" class="btn btn-outline-secondary">Agregar unidad</a>
+                        <a href="/horarios/nuevo" class="btn btn-outline-secondary">Agregar horario</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>

@@ -1,0 +1,13 @@
+<%- include("partials/header.ejs", { titulo }) %>
+
+<main class="container py-5 text-center">
+    <p class="display-1 fw-bold marca-acento mb-0"><%= codigo %></p>
+    <h1 class="h3 mb-3"><%= titulo %></h1>
+    <p class="text-body-secondary"><%= mensaje %></p>
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a href="/" class="btn btn-naranja">Ir al inicio</a>
+        <a href="/panel" class="btn btn-outline-secondary">Ir al panel</a>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>

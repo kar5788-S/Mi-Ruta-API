@@ -1,0 +1,6 @@
+<select id="<%= idCampo %>" name="rutaId" class="form-select" <%= paraFiltro ? "" : "required" %>>
+    <option value=""><%= paraFiltro ? "Todas las rutas" : "Selecciona una ruta" %></option>
+    <% rutas.forEach((ruta) => { %>
+        <option value="<%= ruta.id %>" <%= String(valor) === String(ruta.id) ? "selected" : "" %>><%= ruta.nombre %><%= ruta.activa ? "" : " (inactiva)" %></option>
+    <% }); %>
+</select>

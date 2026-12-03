@@ -1,0 +1,9 @@
+[
+  {"id": 1, "rutaId": 1, "horaSalida": "06:00", "dia": "Lunes a Viernes", "activa": true},
+  {"id": 2, "rutaId": 1, "horaSalida": "06:30", "dia": "Lunes a Viernes", "activa": true},
+  {"id": 3, "rutaId": 3, "horaSalida": "07:00", "dia": "Fines de semana", "activa": true},
+  {"id": 4, "rutaId": 2, "horaSalida": "06:15", "dia": "Lunes a Viernes", "activa": true},
+  {"id": 5, "rutaId": 2, "horaSalida": "13:00", "dia": "Todos los días", "activa": true},
+  {"id": 6, "rutaId": 3, "horaSalida": "07:30", "dia": "Lunes a Viernes", "activa": true},
+  {"id": 7, "rutaId": 1, "horaSalida": "18:00", "dia": "Sábado", "activa": true}
+]
