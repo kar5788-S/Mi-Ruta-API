@@ -1,54 +1,91 @@
-# Mi Ruta App - API REST (Modulos Base)
+# Mi Ruta API
 
-Este proyecto contiene la estructura base y los modulos de backend para la reactivacion del sistema "Mi Ruta App", cuyo objetivo es centralizar la gestion de rutas, horarios y unidades del transporte publico en Huauchinango y sus alrededores.
+API REST modular para consultar y administrar rutas, paradas, unidades, horarios, usuarios y reportes del transporte local. El proyecto conserva tres versiones del mismo API para comparar las formas de persistencia vistas en clase:
 
-El codigo fue desarrollado como parte de la evaluacion de la asignatura de Arquitectura de Aplicaciones Full Stack 1.
+| Versión | Persistencia | Base URL |
+| --- | --- | --- |
+| V1 | Archivos JSON en `src/data` | `/api/v1` |
+| V2 | Driver oficial de MongoDB | `/api/v2` |
+| V3 | Modelos y validación de Mongoose | `/api/v3` |
 
-## Estructura del Proyecto
+Las tres versiones exponen los seis recursos con las mismas reglas de validación y operaciones. V2 y V3 usan las colecciones del mismo servidor y base de datos configurados para el proyecto. V1 es independiente y no copia sus archivos a MongoDB.
 
-El codigo esta organizado bajo un enfoque modular, separando la logica de negocio de cada entidad del sistema para facilitar su escalabilidad futura:
+## Requisitos e inicio
 
-mi-ruta-api/
-├── package.json         # Configuracion del proyecto (ES Modules)
-├── app.js               # Archivo principal y orquestador de pruebas
-└── modules/
-    ├── rutas.js         # Modulo Maestro (Callbacks, Promesas, Async/Await)
-    ├── unidades.js      # CRUD con Async/Await
-    ├── paradas.js       # CRUD con Async/Await
-    ├── horarios.js      # CRUD con Async/Await
-    ├── usuarios.js      # CRUD con Async/Await
-    └── reportes.js      # CRUD con Async/Await
+1. Instala Node.js 20.19 o posterior y asegúrate de que MongoDB esté iniciado en tu equipo.
+2. Desde esta carpeta, instala las dependencias con `npm install`.
+3. Copia `.env.example` a `.env` si necesitas cambiar la configuración. Los valores predeterminados son:
 
-## Tecnologias y Conceptos Aplicados
+   ```env
+   MONGODB_URI=mongodb://localhost:27017
+   MONGODB_NAME=mi-ruta-api
+   PORT=3001
+   HOST=0.0.0.0
+   ```
 
-* Node.js: Entorno de ejecucion para el servidor backend asincrono.
-* ES Modules (import/export): Arquitectura modular habilitada mediante "type": "module" en la configuracion del proyecto.
-* Gestion de Asincronia: 
-    * El modulo principal (rutas.js) demuestra el dominio de las diferentes tecnicas vistas en la unidad: Callbacks, Promesas y Async/Await.
-    * Los modulos secundarios estan optimizados utilizando exclusivamente Async/Await y manejo de errores con try...catch, estableciendo el estandar moderno recomendado para la futura integracion con bases de datos NoSQL como MongoDB.
+4. Desde la carpeta `miruta-api`, inicia en modo de desarrollo con `npm run dev`, o normalmente con `npm start`. Si tu terminal está en `C:\CopilotMiRuta`, primero ejecuta:
 
-## Como ejecutar la API
+   ```bat
+   cd /d C:\CopilotMiRuta\miruta-api
+   npm run dev
+   ```
 
-1. Asegurate de tener Node.js instalado y abre una terminal en la carpeta raiz del proyecto.
-2. Instala las dependencias:
-   `npm install`
-3. Inicia el servidor en modo desarrollo (se reinicia al cambiar archivos):
-   `npm run dev`
-4. Para iniciar el servidor sin modo observacion:
-   `npm start`
+   El error `ENOENT ... C:\CopilotMiRuta\package.json` aparece porque la carpeta raíz no contiene el `package.json`; npm debe ejecutarse dentro de `miruta-api`.
+5. Abre `http://localhost:3001` para consultar y administrar los recursos desde la interfaz visual. Selecciona una versión y un recurso para listar, crear, editar o eliminar registros; también puedes desactivar registros activos y resolver reportes.
 
-Por defecto, la API escucha en `http://localhost:3001`. Puedes configurar el puerto
-con la variable de entorno `PORT` y el host con `HOST`.
+El servidor verifica las conexiones al driver oficial y a Mongoose antes de empezar a escuchar. Si MongoDB no está disponible, informa el error y no inicia parcialmente.
 
-## Equipo 2 - Desarrolladores
+## Recursos y operaciones
 
-* Rocio Castillo Jimenez
-* Lesly Lora Rivera
-* Itzel Lazcano Vergara
-* Monica Itzel Oliver Ponce
-* Karol Salvador Rodriguez Gonzalez
-* Luis Antonio Santos Jolalpa
-* Noemi Tolentino Cabrera
+Los recursos disponibles en cada versión son:
 
-Instituto Tecnologico Superior de Huauchinango
-Ingenieria en Sistemas Computacionales
+* `rutas`: nombre, origen, destino, tarifa y estado.
+* `paradas`: nombre, ruta, orden y estado.
+* `unidades`: placa, modelo, capacidad, ruta asignada y estado.
+* `horarios`: ruta, hora de salida, día y estado.
+* `usuarios`: nombre, correo, rol y estado.
+* `reportes`: usuario, ruta, tipo, descripción y estado.
+
+Cada colección/recurso permite:
+
+* `GET /api/vN/{recurso}`: listar y filtrar.
+* `GET /api/vN/{recurso}/:id`: obtener un registro.
+* `POST /api/vN/{recurso}`: crear.
+* `PUT` o `PATCH /api/vN/{recurso}/:id`: actualizar los campos enviados.
+* `DELETE /api/vN/{recurso}/:id`: eliminar.
+* `PATCH /api/vN/{recurso}/:id/desactivar`: desactivar recursos con estado activo.
+* `PATCH /api/vN/reportes/:id/resolver`: resolver un reporte.
+
+Ejemplos:
+
+```text
+GET    /api/v1/rutas?activa=true
+GET    /api/v2/paradas?rutaId=1
+GET    /api/v3/reportes?estado=Pendiente
+POST   /api/v2/rutas
+PATCH  /api/v3/reportes/1/resolver
+```
+
+Los IDs son enteros positivos. Las paradas, unidades y horarios deben referenciar una ruta existente; los reportes deben referenciar un usuario y una ruta existentes. También se validan campos obligatorios y valores únicos como placas y correos.
+
+## Organización
+
+```text
+src/
+  app.js
+  server.js
+  config/                 # Conexión del driver oficial y conexión Mongoose
+  data/                   # Persistencia local de la versión V1
+  shared/                 # Definición de recursos, validación y rutas compartidas
+  v1/services/             # Operaciones JSON
+  v2/services/             # Operaciones con MongoDB Driver
+  v3/models/               # Esquemas y modelos Mongoose
+  v3/services/             # Operaciones con Mongoose
+  public/                  # Interfaz visual y recursos estáticos
+```
+
+Los módulos de horarios, usuarios y reportes ya forman parte del mismo enrutador y contrato que rutas, paradas y unidades; se pueden probar en las tres versiones, no solamente importar como ejemplos aislados.
+
+## Pruebas
+
+Ejecuta `npm test` para las pruebas automatizadas.

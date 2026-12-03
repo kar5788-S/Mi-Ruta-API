@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e96425">
+    <title>Mi Ruta | Gestión de transporte</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mi Ruta, inicio">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>mi<span class="brand-accent">ruta</span></span>
+      </a>
+      <a class="api-link" href="/api" target="_blank" rel="noreferrer">Explorar API <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> Huauchinango · Puebla</p>
+          <h1>Tu ciudad,<br><span>en movimiento.</span></h1>
+          <p class="hero-description">Consulta las rutas, paradas, unidades y horarios del transporte local desde un solo lugar.</p>
+          <a class="button button-light" href="#consulta">Consultar datos <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="route-art" aria-hidden="true">
+          <div class="route-line"></div>
+          <span class="stop stop-one"></span><span class="stop stop-two"></span><span class="stop stop-three"></span>
+          <div class="bus">MI RUTA <span>● ●</span></div>
+          <span class="map-label label-one">CENTRO</span><span class="map-label label-two">TERMINAL</span>
+        </div>
+        <span class="hero-index">01 — 06</span>
+      </section>
+
+      <section class="content" id="consulta">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Información del servicio</p>
+            <h2>Explora Mi Ruta</h2>
+          </div>
+          <div class="selector-wrap">
+            <label for="version">Fuente de datos</label>
+            <select id="version">
+              <option value="v1">V1 · Archivos JSON</option>
+              <option value="v2">V2 · MongoDB Driver</option>
+              <option value="v3">V3 · Mongoose</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="resource-grid" id="resources" aria-label="Recursos disponibles"></div>
+
+        <section class="data-panel" aria-live="polite">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" id="resource-label">Selecciona un recurso</p>
+              <h3 id="resource-title">Datos del transporte</h3>
+            </div>
+            <div class="panel-tools">
+              <span class="record-count" id="record-count">— registros</span>
+              <button class="button button-dark" id="create-record" type="button" disabled>Agregar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="table-head"></thead>
+              <tbody id="table-body"><tr><td class="empty-state">Elige una tarjeta para consultar sus datos.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="feedback" id="feedback" role="status"></p>
+        </section>
+
+        <dialog class="record-dialog" id="record-dialog" aria-labelledby="dialog-title">
+          <form id="record-form">
+            <div class="dialog-heading">
+              <div>
+                <p class="eyebrow" id="dialog-resource"></p>
+                <h3 id="dialog-title">Agregar registro</h3>
+              </div>
+              <button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar">×</button>
+            </div>
+            <div class="form-fields" id="form-fields"></div>
+            <p class="form-feedback" id="form-feedback" role="alert"></p>
+            <div class="dialog-actions">
+              <button class="button button-quiet" id="cancel-dialog" type="button">Cancelar</button>
+              <button class="button button-dark" id="save-record" type="submit">Guardar</button>
+            </div>
+          </form>
+        </dialog>
+
+        <section class="versions">
+          <div>
+            <p class="eyebrow">Arquitectura de la API</p>
+            <h2>Tres versiones.<br>Una misma solución.</h2>
+          </div>
+          <div class="version-list">
+            <a href="/api/v1" target="_blank" rel="noreferrer"><span>01</span><div><strong>V1 · Datos JSON</strong><small>Lectura y escritura en archivos locales</small></div><b>↗</b></a>
+            <a href="/api/v2" target="_blank" rel="noreferrer"><span>02</span><div><strong>V2 · Driver oficial</strong><small>Operaciones directas en MongoDB</small></div><b>↗</b></a>
+            <a href="/api/v3" target="_blank" rel="noreferrer"><span>03</span><div><strong>V3 · Mongoose</strong><small>Modelos, esquemas y validaciones</small></div><b>↗</b></a>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">M</span><span>miruta</span></a><p>Movilidad que conecta a nuestra comunidad.</p><span>API REST · 2026</span></footer>
+  </body>
+</html>

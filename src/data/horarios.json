@@ -1,0 +1,5 @@
+[
+  { "id": 1, "rutaId": 1, "horaSalida": "06:00 AM", "dia": "Lunes a Viernes", "activa": true },
+  { "id": 2, "rutaId": 1, "horaSalida": "06:30 AM", "dia": "Lunes a Viernes", "activa": true },
+  { "id": 3, "rutaId": 3, "horaSalida": "07:00 AM", "dia": "Fines de semana", "activa": true }
+]

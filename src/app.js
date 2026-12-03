@@ -1,32 +1,56 @@
 import express from "express";
-import rutasRouter from "./v1/routes/rutas.routes.js";
-import unidadesRouter from "./v1/routes/unidades.routes.js";
-import paradasRouter from "./v1/routes/paradas.routes.js";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createResourceRouter } from "./shared/resource-router.js";
+import { resourceNames } from "./shared/resources.js";
 
-export const app = express();
+const app = express();
+const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 
-// Permite leer el cuerpo (body) de las peticiones en formato JSON
 app.use(express.json());
+app.use(express.static(path.join(currentDirectory, "public")));
 
-app.get("/", (req, res) => {
-  res.json({ message: "API MI-RUTA FUNCIONANDO", version: "1.0" });
+for (const version of ["v1", "v2", "v3"]) {
+  for (const resource of resourceNames) {
+    app.use(`/api/${version}/${resource}`, createResourceRouter(version, resource));
+  }
+  app.get(`/api/${version}`, (_req, res) => {
+    res.json({
+      mensaje: `API ${version.toUpperCase()} disponible.`,
+      persistencia: version === "v1" ? "archivos JSON" : version === "v2" ? "MongoDB Driver" : "Mongoose",
+      recursos: resourceNames.map((name) => `/api/${version}/${name}`),
+    });
+  });
+}
+
+app.get("/api", (_req, res) => {
+  res.json({
+    mensaje: "API Mi Ruta disponible.",
+    versiones: ["/api/v1", "/api/v2", "/api/v3"],
+    interfaz: "/",
+  });
 });
 
-// Montar las rutas de la versión 1 en la URL
-app.use("/api/v1/rutas", rutasRouter);
-app.use("/api/v1/unidades", unidadesRouter);
-app.use("/api/v1/paradas", paradasRouter);
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(currentDirectory, "public", "index.html"));
+});
 
-// Ruta no encontrada
 app.use((req, res) => {
   res.status(404).json({ mensaje: "Ruta no encontrada." });
 });
 
-// Manejador global de errores (siempre después de las rutas)
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   console.error(err);
-  const statusCode = err.statusCode || err.status || 500;
-  res.status(statusCode).json({ mensaje: err.message || "Error interno del servidor" });
+  const statusCode = err.statusCode
+    || err.status
+    || (err.code === 11000 ? 409 : 0)
+    || (err.name === "ValidationError" || err.name === "CastError" ? 400 : 500);
+  res.status(statusCode).json({
+    mensaje: err.code === 11000
+      ? "Ya existe un registro con un valor único duplicado."
+      : err.message || "Error interno del servidor.",
+  });
 });
 
+export { app };
 export default app;
