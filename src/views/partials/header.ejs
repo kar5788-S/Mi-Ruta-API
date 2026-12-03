@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= titulo %> | Mi Ruta</title>
+    <link href="/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/site.css" rel="stylesheet">
+</head>
+<body>
+    <% const activa = typeof paginaActiva === "string" ? paginaActiva : ""; %>
+    <nav class="navbar navbar-expand-lg navbar-miruta" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand marca" href="/">
+                <span class="marca-icono">M</span>
+                <span>mi<span class="marca-acento">ruta</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <a class="nav-link <%= activa === 'inicio' ? 'active' : '' %>" href="/">Inicio</a>
+                    <a class="nav-link <%= activa === 'panel' ? 'active' : '' %>" href="/panel">Panel</a>
+                    <a class="nav-link <%= activa === 'rutas' ? 'active' : '' %>" href="/rutas">Rutas</a>
+                    <a class="nav-link <%= activa === 'paradas' ? 'active' : '' %>" href="/paradas">Paradas</a>
+                    <a class="nav-link <%= activa === 'unidades' ? 'active' : '' %>" href="/unidades">Unidades</a>
+                    <a class="nav-link <%= activa === 'horarios' ? 'active' : '' %>" href="/horarios">Horarios</a>
+                    <a class="nav-link <%= activa === 'usuarios' ? 'active' : '' %>" href="/usuarios">Usuarios</a>
+                    <a class="nav-link <%= activa === 'reportes' ? 'active' : '' %>" href="/reportes">Reportes</a>
+                    <a class="nav-link" href="/explorador">Explorador API</a>
+                </div>
+            </div>
+        </div>
+    </nav>

@@ -1,0 +1,109 @@
+<%- include("../partials/header.ejs") %>
+
+<main class="container py-4">
+    <a href="/rutas" class="btn btn-link px-0 mb-2">← Volver a rutas</a>
+
+    <%- include("../partials/avisos.ejs") %>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h1 class="mb-1"><%= ruta.nombre %> <small class="fs-6 align-middle"><%- include("../partials/estado.ejs", { valor: ruta.activa, textoActivo: "Activa", textoInactivo: "Inactiva" }) %></small></h1>
+            <p class="text-body-secondary mb-0"><%= ruta.origen %> → <%= ruta.destino %> · Tarifa <strong><%= formatoMoneda(ruta.tarifa) %></strong></p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="/rutas/<%= ruta.id %>/editar" class="btn btn-naranja">Editar ruta</a>
+            <a href="/reportes/nuevo?rutaId=<%= ruta.id %>" class="btn btn-outline-secondary">Reportar un problema</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">Recorrido (<%= paradas.length %> paradas)</h2>
+                    <a href="/paradas/nuevo?rutaId=<%= ruta.id %>" class="btn btn-sm btn-outline-primary">Agregar parada</a>
+                </div>
+                <div class="card-body">
+                    <% if (paradas.length) { %>
+                        <ol class="linea-paradas mb-0">
+                            <% paradas.forEach((parada) => { %>
+                                <li>
+                                    <strong><%= parada.orden %>.</strong> <%= parada.nombre %>
+                                    <% if (!parada.activa) { %><span class="badge text-bg-secondary ms-1">Inactiva</span><% } %>
+                                </li>
+                            <% }); %>
+                        </ol>
+                    <% } else { %>
+                        <p class="text-body-secondary mb-0">Esta ruta todavía no tiene paradas.</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">Horarios de salida</h2>
+                    <a href="/horarios/nuevo?rutaId=<%= ruta.id %>" class="btn btn-sm btn-outline-primary">Agregar horario</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <% horarios.forEach((horario) => { %>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span><strong><%= horario.horaSalida %></strong> · <%= horario.dia %></span>
+                            <%- include("../partials/estado.ejs", { valor: horario.activa, textoActivo: "Activo", textoInactivo: "Inactivo" }) %>
+                        </li>
+                    <% }); %>
+                    <% if (horarios.length === 0) { %>
+                        <li class="list-group-item text-body-secondary">Sin horarios registrados.</li>
+                    <% } %>
+                </ul>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h2 class="h5 mb-0">Unidades asignadas</h2>
+                    <a href="/unidades/nuevo?rutaId=<%= ruta.id %>" class="btn btn-sm btn-outline-primary">Agregar unidad</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <% unidades.forEach((unidad) => { %>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span><strong><%= unidad.placa %></strong> · <%= unidad.modelo %> · <%= unidad.capacidad %> pasajeros</span>
+                            <%- include("../partials/estado.ejs", { valor: unidad.activa, textoActivo: "En servicio", textoInactivo: "Fuera de servicio" }) %>
+                        </li>
+                    <% }); %>
+                    <% if (unidades.length === 0) { %>
+                        <li class="list-group-item text-body-secondary">Sin unidades asignadas.</li>
+                    <% } %>
+                </ul>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white">
+                    <h2 class="h5 mb-0">Reportes de la ruta</h2>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <% reportes.forEach((reporte) => { %>
+                        <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+                            <div>
+                                <span class="badge <%= reporte.estado === 'Pendiente' ? 'text-bg-warning' : 'text-bg-success' %>"><%= reporte.estado %></span>
+                                <strong class="ms-1"><%= reporte.tipo %></strong>
+                                <p class="mb-0 small text-body-secondary"><%= reporte.descripcion %> — <%= reporte.usuario ? reporte.usuario.nombre : `Usuario #${reporte.usuarioId}` %></p>
+                            </div>
+                            <% if (reporte.estado === "Pendiente") { %>
+                                <form action="/reportes/<%= reporte.id %>/resolver" method="post">
+                                    <input type="hidden" name="volver" value="/rutas/<%= ruta.id %>">
+                                    <button type="submit" class="btn btn-sm btn-success">Resolver</button>
+                                </form>
+                            <% } %>
+                        </li>
+                    <% }); %>
+                    <% if (reportes.length === 0) { %>
+                        <li class="list-group-item text-body-secondary">No hay reportes para esta ruta.</li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include("../partials/footer.ejs") %>

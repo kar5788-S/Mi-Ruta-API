@@ -1,91 +1,125 @@
 # Mi Ruta API
 
-API REST modular para consultar y administrar rutas, paradas, unidades, horarios, usuarios y reportes del transporte local. El proyecto conserva tres versiones del mismo API para comparar las formas de persistencia vistas en clase:
+API REST e interfaz web para consultar y administrar el transporte local de Huauchinango, Puebla: rutas, paradas, unidades, horarios, usuarios y reportes.
+
+Tecnologías: Node.js, Express 5, MongoDB, Mongoose, EJS y Bootstrap 5.
+
+## Versiones de la API
 
 | Versión | Persistencia | Base URL |
 | --- | --- | --- |
 | V1 | Archivos JSON en `src/data` | `/api/v1` |
 | V2 | Driver oficial de MongoDB | `/api/v2` |
-| V3 | Modelos y validación de Mongoose | `/api/v3` |
+| V3 | Mongoose (modelos, esquemas y validaciones) | `/api/v3` |
 
-Las tres versiones exponen los seis recursos con las mismas reglas de validación y operaciones. V2 y V3 usan las colecciones del mismo servidor y base de datos configurados para el proyecto. V1 es independiente y no copia sus archivos a MongoDB.
+La interfaz web (EJS) trabaja con la V3, es decir, guarda todo en MongoDB por medio de Mongoose.
 
-## Requisitos e inicio
+## Requisitos
 
-1. Instala Node.js 20.19 o posterior y asegúrate de que MongoDB esté iniciado en tu equipo.
-2. Desde esta carpeta, instala las dependencias con `npm install`.
-3. Copia `.env.example` a `.env` si necesitas cambiar la configuración. Los valores predeterminados son:
+* Node.js 20.19 o posterior.
+* MongoDB en ejecución (local, por ejemplo con MongoDB Compass / el servicio de Windows, o en MongoDB Atlas).
 
-   ```env
-   MONGODB_URI=mongodb://localhost:27017
-   MONGODB_NAME=mi-ruta-api
-   PORT=3001
-   HOST=0.0.0.0
-   ```
+## Instalación y ejecución
 
-4. Desde la carpeta `miruta-api`, inicia en modo de desarrollo con `npm run dev`, o normalmente con `npm start`. Si tu terminal está en `C:\CopilotMiRuta`, primero ejecuta:
-
-   ```bat
-   cd /d C:\CopilotMiRuta\miruta-api
-   npm run dev
-   ```
-
-   El error `ENOENT ... C:\CopilotMiRuta\package.json` aparece porque la carpeta raíz no contiene el `package.json`; npm debe ejecutarse dentro de `miruta-api`.
-5. Abre `http://localhost:3001` para consultar y administrar los recursos desde la interfaz visual. Selecciona una versión y un recurso para listar, crear, editar o eliminar registros; también puedes desactivar registros activos y resolver reportes.
-
-El servidor verifica las conexiones al driver oficial y a Mongoose antes de empezar a escuchar. Si MongoDB no está disponible, informa el error y no inicia parcialmente.
-
-## Recursos y operaciones
-
-Los recursos disponibles en cada versión son:
-
-* `rutas`: nombre, origen, destino, tarifa y estado.
-* `paradas`: nombre, ruta, orden y estado.
-* `unidades`: placa, modelo, capacidad, ruta asignada y estado.
-* `horarios`: ruta, hora de salida, día y estado.
-* `usuarios`: nombre, correo, rol y estado.
-* `reportes`: usuario, ruta, tipo, descripción y estado.
-
-Cada colección/recurso permite:
-
-* `GET /api/vN/{recurso}`: listar y filtrar.
-* `GET /api/vN/{recurso}/:id`: obtener un registro.
-* `POST /api/vN/{recurso}`: crear.
-* `PUT` o `PATCH /api/vN/{recurso}/:id`: actualizar los campos enviados.
-* `DELETE /api/vN/{recurso}/:id`: eliminar.
-* `PATCH /api/vN/{recurso}/:id/desactivar`: desactivar recursos con estado activo.
-* `PATCH /api/vN/reportes/:id/resolver`: resolver un reporte.
-
-Ejemplos:
-
-```text
-GET    /api/v1/rutas?activa=true
-GET    /api/v2/paradas?rutaId=1
-GET    /api/v3/reportes?estado=Pendiente
-POST   /api/v2/rutas
-PATCH  /api/v3/reportes/1/resolver
+```bash
+npm install
+copy .env.example .env      # en Linux/Mac: cp .env.example .env
+npm run seed                # carga los datos de ejemplo en MongoDB
+npm run dev                 # o npm start
 ```
 
-Los IDs son enteros positivos. Las paradas, unidades y horarios deben referenciar una ruta existente; los reportes deben referenciar un usuario y una ruta existentes. También se validan campos obligatorios y valores únicos como placas y correos.
+Después abre `http://localhost:3001`.
+
+Variables de entorno (`.env`):
+
+```env
+MONGODB_URI=mongodb://localhost:27017
+MONGODB_NAME=mi-ruta-api
+PORT=3001
+HOST=0.0.0.0
+```
+
+> Los comandos se ejecutan dentro de la carpeta del proyecto (donde está `package.json`).
+
+## Interfaz web
+
+| Página | Descripción |
+| --- | --- |
+| `/` | Inicio: rutas activas con sus horarios de salida |
+| `/panel` | Panel de administración con totales y reportes pendientes |
+| `/rutas`, `/rutas/:id` | Lista de rutas y detalle con recorrido, horarios, unidades y reportes |
+| `/paradas`, `/unidades`, `/horarios`, `/usuarios`, `/reportes` | Lista con filtros y acciones |
+| `/{recurso}/nuevo` | Formulario para agregar |
+| `/{recurso}/:id/editar` | Formulario para editar |
+| `/explorador` | Página para probar V1, V2 y V3 desde el navegador |
+
+Acciones de las tablas (formularios `POST`): `/{recurso}/:id/eliminar`, `/{recurso}/:id/desactivar` y `/reportes/:id/resolver`.
+
+## Endpoints de la API
+
+Cada recurso (`rutas`, `paradas`, `unidades`, `horarios`, `usuarios`, `reportes`) tiene en las tres versiones:
+
+| Método | Ruta | Acción |
+| --- | --- | --- |
+| GET | `/api/vN/{recurso}` | Listar (con filtros por query) |
+| GET | `/api/vN/{recurso}/:id` | Consultar uno |
+| POST | `/api/vN/{recurso}` | Crear |
+| PUT / PATCH | `/api/vN/{recurso}/:id` | Actualizar |
+| PATCH | `/api/vN/{recurso}/:id/desactivar` | Desactivar (todos menos reportes) |
+| PATCH | `/api/vN/reportes/:id/resolver` | Marcar reporte como resuelto |
+| DELETE | `/api/vN/{recurso}/:id` | Eliminar |
+
+Extra en V3: `GET /api/v3/rutas/:id/detalle` devuelve la ruta con sus paradas, unidades, horarios y reportes.
+
+Filtros: `rutas?nombre=&activa=`, `paradas?nombre=&rutaId=&activa=`, `unidades?placa=&rutaId=&activa=`, `horarios?rutaId=&dia=&activa=`, `usuarios?nombre=&correo=&rol=&activo=`, `reportes?usuarioId=&rutaId=&tipo=&estado=`.
+
+Ejemplo:
+
+```http
+POST /api/v3/rutas
+Content-Type: application/json
+
+{ "nombre": "Ruta Sur", "origen": "Centro", "destino": "Colonia Sur", "tarifa": 11 }
+```
+
+Códigos de respuesta: `200` OK, `201` creado, `400` datos inválidos, `404` no encontrado, `409` duplicado o registro con dependencias, `500` error del servidor.
+
+## Reglas de negocio (V3)
+
+* Los IDs son enteros consecutivos (1, 2, 3...).
+* No se repiten nombres de ruta, placas de unidad ni correos de usuario.
+* Una ruta no puede tener dos paradas con el mismo orden.
+* Paradas, unidades, horarios y reportes deben apuntar a una ruta existente; los reportes también a un usuario existente.
+* No se puede eliminar una ruta con paradas, unidades, horarios o reportes, ni un usuario con reportes (se pueden desactivar).
+* La hora de salida usa formato de 24 horas (`HH:MM`).
 
 ## Organización
 
 ```text
 src/
-  app.js
-  server.js
-  config/                 # Conexión del driver oficial y conexión Mongoose
-  data/                   # Persistencia local de la versión V1
-  shared/                 # Definición de recursos, validación y rutas compartidas
-  v1/services/             # Operaciones JSON
-  v2/services/             # Operaciones con MongoDB Driver
-  v3/models/               # Esquemas y modelos Mongoose
-  v3/services/             # Operaciones con Mongoose
-  public/                  # Interfaz visual y recursos estáticos
+  app.js                    # configuración de Express, EJS y montaje de rutas
+  server.js                 # conexión a MongoDB y arranque del servidor
+  config/                   # conexión con el driver oficial y con Mongoose
+  middlewares/errores.js    # 404 y manejo centralizado de errores
+  data/                     # datos JSON (V1 y datos de ejemplo para el seed)
+  scripts/seed.js           # carga los datos de ejemplo en MongoDB
+  shared/                   # validación y enrutador compartido de V1 y V2
+  v1/services/              # operaciones con archivos JSON
+  v2/services/              # operaciones con el driver de MongoDB
+  v3/models/                # esquemas de Mongoose
+  v3/services/              # lógica de negocio con Mongoose
+  v3/controllers/           # controladores de la API (JSON)
+  v3/controllers/web/       # controladores de la interfaz web
+  v3/routes/                # rutas de la API y rutas web
+  views/                    # plantillas EJS
+  public/                   # CSS, JS y el explorador de la API
+test/                       # pruebas con node:test
 ```
-
-Los módulos de horarios, usuarios y reportes ya forman parte del mismo enrutador y contrato que rutas, paradas y unidades; se pueden probar en las tres versiones, no solamente importar como ejemplos aislados.
 
 ## Pruebas
 
-Ejecuta `npm test` para las pruebas automatizadas.
+```bash
+npm test
+```
+
+La prueba de V3 usa la base `mi-ruta-api-test` y se omite si MongoDB no está encendido.

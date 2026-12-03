@@ -1,0 +1,9 @@
+<% if (typeof mensaje !== "undefined" && mensaje) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="status">
+        <%= mensaje %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+<% } %>
+<% if (typeof error !== "undefined" && error) { %>
+    <div class="alert alert-danger" role="alert"><%= error %></div>
+<% } %>

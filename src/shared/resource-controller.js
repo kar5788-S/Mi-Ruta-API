@@ -1,9 +1,9 @@
 import { validateData, parseFilters, createError, resources } from "./resources.js";
 import * as jsonService from "../v1/services/resources.service.js";
 import * as mongoService from "../v2/services/resources.service.js";
-import * as mongooseService from "../v3/services/resources.service.js";
 
-const services = { v1: jsonService, v2: mongoService, v3: mongooseService };
+// V3 (Mongoose) tiene sus propios controladores en src/v3/controllers
+const services = { v1: jsonService, v2: mongoService };
 
 function parseId(value) {
   const id = Number(value);

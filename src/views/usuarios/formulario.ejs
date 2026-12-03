@@ -1,0 +1,47 @@
+<%- include("../partials/header.ejs") %>
+
+<main class="container py-4" style="max-width: 760px;">
+    <a href="/usuarios" class="btn btn-link px-0 mb-2">← Volver a usuarios</a>
+    <h1 class="mb-1"><%= titulo %></h1>
+    <p class="text-body-secondary"><%= modo === "editar" ? `Modifica los datos del usuario #${edicionId}.` : "Registra una persona que usa el sistema." %></p>
+
+    <%- include("../partials/avisos.ejs") %>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form action="<%= accion %>" method="post">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input id="nombre" name="nombre" class="form-control" required value="<%= valores.nombre || '' %>">
+                </div>
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico</label>
+                    <input id="correo" name="correo" type="email" class="form-control" required placeholder="nombre@correo.com" value="<%= valores.correo || '' %>">
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label for="rol" class="form-label">Rol</label>
+                        <select id="rol" name="rol" class="form-select" required>
+                            <% roles.forEach((rol) => { %>
+                                <option value="<%= rol %>" <%= valores.rol === rol ? "selected" : "" %>><%= rol %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="activo" class="form-label">Estado</label>
+                        <select id="activo" name="activo" class="form-select">
+                            <option value="true" <%= valores.activo === "false" ? "" : "selected" %>>Activo</option>
+                            <option value="false" <%= valores.activo === "false" ? "selected" : "" %>>Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-naranja"><%= modo === "editar" ? "Guardar cambios" : "Guardar usuario" %></button>
+                    <a href="/usuarios" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include("../partials/footer.ejs") %>

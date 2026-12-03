@@ -44,8 +44,8 @@ const resourceInfo = [
     icon: "◷",
     fields: [
       { name: "rutaId", label: "Ruta", type: "reference", resource: "rutas" },
-      { name: "horaSalida", label: "Hora de salida", type: "text" },
-      { name: "dia", label: "Día", type: "text" },
+      { name: "horaSalida", label: "Hora de salida", type: "time" },
+      { name: "dia", label: "Día", type: "select", options: ["Lunes a Viernes", "Sábado", "Domingo", "Fines de semana", "Todos los días"] },
       { name: "activa", label: "Activa", type: "checkbox" },
     ],
   },
@@ -57,7 +57,7 @@ const resourceInfo = [
     fields: [
       { name: "nombre", label: "Nombre", type: "text" },
       { name: "correo", label: "Correo", type: "email" },
-      { name: "rol", label: "Rol", type: "text" },
+      { name: "rol", label: "Rol", type: "select", options: ["administrador", "chofer", "usuario"] },
       { name: "activo", label: "Activo", type: "checkbox" },
     ],
   },
@@ -69,7 +69,7 @@ const resourceInfo = [
     fields: [
       { name: "usuarioId", label: "Usuario", type: "reference", resource: "usuarios" },
       { name: "rutaId", label: "Ruta", type: "reference", resource: "rutas" },
-      { name: "tipo", label: "Tipo", type: "text" },
+      { name: "tipo", label: "Tipo", type: "select", options: ["Retraso", "Queja", "Incidente", "Sugerencia"] },
       { name: "descripcion", label: "Descripción", type: "textarea" },
       { name: "estado", label: "Estado", type: "select", options: ["Pendiente", "Resuelto"] },
     ],

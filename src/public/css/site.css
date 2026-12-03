@@ -1,0 +1,94 @@
+/* Estilos propios de Mi Ruta (se usan junto con Bootstrap 5) */
+:root {
+    --mr-naranja: #e96425;
+    --mr-naranja-oscuro: #c94f18;
+    --mr-naranja-suave: #fff0e5;
+    --mr-tinta: #26313b;
+    --mr-papel: #fffaf7;
+}
+
+body {
+    background-color: var(--mr-papel);
+    color: var(--mr-tinta);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+.navbar-miruta { background-color: var(--mr-tinta); }
+.navbar-miruta .nav-link.active { color: var(--mr-naranja) !important; font-weight: 600; }
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 700;
+}
+.marca-icono {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .6rem;
+    background-color: var(--mr-naranja);
+    color: #fff;
+}
+.marca-acento { color: var(--mr-naranja); }
+
+.btn-naranja {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--mr-naranja);
+    --bs-btn-border-color: var(--mr-naranja);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--mr-naranja-oscuro);
+    --bs-btn-hover-border-color: var(--mr-naranja-oscuro);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--mr-naranja-oscuro);
+    --bs-btn-active-border-color: var(--mr-naranja-oscuro);
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--mr-naranja) 0%, var(--mr-naranja-oscuro) 100%);
+    color: #fff;
+    border-radius: 1.25rem;
+}
+.hero .lead { color: rgba(255, 255, 255, .9); }
+
+.tarjeta-resumen {
+    border: 0;
+    border-left: 4px solid var(--mr-naranja);
+}
+.tarjeta-resumen .numero {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--mr-naranja);
+}
+
+.tarjeta-ruta { transition: transform .15s ease; }
+.tarjeta-ruta:hover { transform: translateY(-3px); }
+
+.linea-paradas {
+    list-style: none;
+    padding-left: 0;
+    border-left: 3px solid var(--mr-naranja);
+    margin-left: .75rem;
+}
+.linea-paradas li {
+    position: relative;
+    padding: .4rem 0 .4rem 1.25rem;
+}
+.linea-paradas li::before {
+    content: "";
+    position: absolute;
+    left: -.55rem;
+    top: .75rem;
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 3px solid var(--mr-naranja);
+}
+
+.acciones form { display: inline; }
